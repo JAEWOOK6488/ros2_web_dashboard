@@ -5,6 +5,9 @@
 ```
 sudo apt install ros-humble-rosbridge-server
 ```
+```
+cd ros2_web_dashboard && npm install
+```
 
 ### Quick Start
 ```
