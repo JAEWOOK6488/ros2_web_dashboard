@@ -1,25 +1,35 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-
-import NavBar from './components/NavBar';
-import Home from './pages/Home';
-import Status from './pages/Status';
-import Settings from './pages/Settings';
-import SendString from './pages/SendString';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import ResponsiveDrawer from './components/ResponsiveDrawer';
+import BatterySubscriber from './features/battery/BatterySubscriber';
+import HomePage from './pages/HomePage';
+import StatusPage from './pages/StatusPage';
+import SettingsPage from './pages/SettingsPage';
+import SendStringPage from './pages/SendStringPage';
+import RecordPage from './pages/RecordPage';
+import { Box, Toolbar } from '@mui/material';
 
 function App() {
   return (
     <Router>
-      <NavBar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/status" element={<Status />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/send-string" element={<SendString />} />
-      </Routes>
+      <BatterySubscriber />
+      <Header />
+      <Box sx={{ display: 'flex' }}>
+        <ResponsiveDrawer />
+        <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+          <Toolbar />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/status" element={<StatusPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/send-string" element={<SendStringPage />} />
+            <Route path="/record" element={<RecordPage />} />
+          </Routes>
+        </Box>
+      </Box>
     </Router>
   );
 }
 
 export default App;
-
